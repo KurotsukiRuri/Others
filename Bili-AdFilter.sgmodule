@@ -1,9 +1,12 @@
-#!name=B站去广告 V3.0 轻量版
-#!desc=过滤开屏广告及首页推荐广告，减少HTTPS解密范围。
+#!name=B站去广告 V4.0
+#!desc=拦截开屏接口、开屏视频素材及首页推荐广告，保留轻量解密。
 
 [URL Rewrite]
-# 屏蔽开屏广告
+# 拦截开屏广告接口
 ^https://app\.bilibili\.com/x/v2/splash/ - reject-dict
+
+# 拦截开屏广告视频素材
+^http://upos-[a-zA-Z0-9-]+\.bilivideo\.com/[^?]*-SPLASH\.mp4(\?|$) - reject
 
 [Script]
 # 首页推荐去广告
