@@ -1,11 +1,12 @@
-#!name=B站去广告 V4.0
-#!desc=拦截开屏接口、开屏视频素材及首页推荐广告，保留轻量解密。
+#!name=B站去广告 V5.0
+#!desc=模拟空开屏列表、拦截开屏视频素材、过滤首页推广，轻量解密。
+
+[Map Local]
+# 返回空开屏广告列表
+^https://app\.bilibili\.com/x/v2/splash/ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoiMCIsInR0bCI6MSwiZGF0YSI6eyJsaXN0IjpbXSwic2hvdyI6W10sInB1bGxfaW50ZXJ2YWwiOjE4MDAsImZvcmNpYmx5IjpmYWxzZX19" header="Content-Type:application/json" status-code=200
 
 [URL Rewrite]
-# 拦截开屏广告接口
-^https://app\.bilibili\.com/x/v2/splash/ - reject-dict
-
-# 拦截开屏广告视频素材
+# 拦截开屏视频素材
 ^http://upos-[a-zA-Z0-9-]+\.bilivideo\.com/[^?]*-SPLASH\.mp4(\?|$) - reject
 
 [Script]
